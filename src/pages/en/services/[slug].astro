@@ -1,0 +1,30 @@
+---
+import ServiceLayout from "../../../layouts/ServiceLayout.astro";
+import ServiceHero from "../../../components/services/ServiceHero.astro";
+import { getServices } from "../../../utils/services";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  service: CollectionEntry<"services">;
+}
+
+export async function getStaticPaths() {
+  const services = await getServices("en");
+  return services.map((s) => ({
+    params: { slug: s.data.sharedSlug },
+    props: { service: s },
+  }));
+}
+
+const { service } = Astro.props;
+const lang = "en";
+const { title, description, faq } = service.data;
+const { Content } = await service.render();
+---
+
+<ServiceLayout lang={lang} title={title} description={description} slug={service.data.sharedSlug} faq={faq}>
+  <ServiceHero lang={lang} title={title} description={description} />
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <Content />
+  </div>
+</ServiceLayout>

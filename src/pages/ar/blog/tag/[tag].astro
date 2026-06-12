@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import PostGrid from "../../../../components/blog/PostGrid.astro";
+import { buildSeoMeta } from "../../../../utils/seo";
+import { useTranslations } from "../../../../i18n";
+import { getPostsByTag, getAllTags } from "../../../../utils/blog";
+
+export async function getStaticPaths() {
+  const tags = await getAllTags("ar");
+  return tags.map((tag) => ({ params: { tag } }));
+}
+
+const lang = "ar";
+const t = useTranslations(lang);
+const { tag } = Astro.params;
+
+const posts = await getPostsByTag(lang, tag);
+
+const seo = buildSeoMeta({
+  title: `مقالات بوسم "${tag}"`,
+  description: `جميع المقالات المصنّفة بوسم "${tag}" في مدونة ديسيفي.`,
+  lang,
+  path: `/ar/blog/tag/${tag}/`,
+});
+---
+
+<BaseLayout lang={lang} seo={seo}>
+  <div class="bg-gradient-to-br from-gray-900 to-brand-900 text-white py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-brand-300 uppercase text-sm font-semibold tracking-widest mb-3">{t("blog.tagArchive")}</p>
+      <h1 class="text-4xl sm:text-5xl font-bold">{tag}</h1>
+    </div>
+  </div>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <PostGrid lang={lang} posts={posts} />
+    <div class="mt-10 text-center">
+      <a href="/ar/blog/" class="text-sm font-medium text-brand-600 hover:underline">
+        ← جميع المقالات
+      </a>
+    </div>
+  </section>
+</BaseLayout>

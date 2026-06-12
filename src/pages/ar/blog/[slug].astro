@@ -1,0 +1,36 @@
+---
+import BlogLayout from "../../../layouts/BlogLayout.astro";
+import { getSortedPosts } from "../../../utils/blog";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts("ar");
+  return posts.map((post) => ({
+    params: { slug: post.data.sharedSlug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const lang = "ar";
+const { title, description, pubDate, updatedDate, author, tags, image, sharedSlug } = post.data;
+const { Content } = await post.render();
+---
+
+<BlogLayout
+  lang={lang}
+  title={title}
+  description={description}
+  pubDate={pubDate}
+  updatedDate={updatedDate}
+  author={author}
+  tags={tags}
+  image={image}
+  slug={sharedSlug}
+>
+  <Content />
+</BlogLayout>

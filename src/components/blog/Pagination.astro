@@ -1,0 +1,63 @@
+---
+import { useTranslations } from "../../i18n";
+import type { Lang } from "../../i18n";
+
+interface Props {
+  lang: Lang;
+  current: number;
+  total: number;
+  baseUrl: string;
+}
+
+const { lang, current, total, baseUrl } = Astro.props;
+const t = useTranslations(lang);
+
+function pageUrl(page: number) {
+  return page === 1 ? baseUrl : `${baseUrl}page/${page}/`;
+}
+---
+
+{total > 1 && (
+  <nav class="flex items-center justify-center gap-2 mt-12" aria-label="Pagination">
+    <a
+      href={pageUrl(current - 1)}
+      class:list={[
+        "px-4 py-2 rounded-lg text-sm font-medium border transition-colors",
+        current <= 1
+          ? "pointer-events-none opacity-40 border-gray-200 text-gray-400"
+          : "border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300",
+      ]}
+      aria-disabled={current <= 1}
+    >
+      {t("blog.pagination.prev")}
+    </a>
+
+    {Array.from({ length: total }, (_, i) => i + 1).map((page) => (
+      <a
+        href={pageUrl(page)}
+        class:list={[
+          "w-10 h-10 flex items-center justify-center rounded-lg text-sm font-medium border transition-colors",
+          page === current
+            ? "bg-brand-600 text-white border-brand-600"
+            : "border-gray-200 text-gray-700 hover:bg-gray-50",
+        ]}
+        aria-current={page === current ? "page" : undefined}
+      >
+        {page}
+      </a>
+    ))}
+
+    <a
+      href={pageUrl(current + 1)}
+      class:list={[
+        "px-4 py-2 rounded-lg text-sm font-medium border transition-colors",
+        current >= total
+          ? "pointer-events-none opacity-40 border-gray-200 text-gray-400"
+          : "border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300",
+      ]}
+      aria-disabled={current >= total}
+    >
+      {t("blog.pagination.next")}
+    </a>
+  </nav>
+)}

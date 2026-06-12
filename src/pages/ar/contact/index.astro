@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ContactForm from "../../../components/ui/ContactForm.tsx";
+import { buildSeoMeta } from "../../../utils/seo";
+import { useTranslations } from "../../../i18n";
+
+const lang = "ar";
+const t = useTranslations(lang);
+
+const seo = buildSeoMeta({
+  title: "تواصل معنا",
+  description: "تواصل مع فريق ديسيفي. نساعد الأعمال على النمو من خلال خبرة في SEO والتسويق الرقمي في الأسواق العربية والإنجليزية.",
+  lang,
+  path: "/ar/contact/",
+});
+
+const formTranslations = {
+  name: t("contact.name"),
+  email: t("contact.email"),
+  service: t("contact.service"),
+  selectService: t("contact.service.select"),
+  message: t("contact.message"),
+  submit: t("contact.submit"),
+  success: t("contact.success"),
+  error: t("contact.error"),
+  nameRequired: t("contact.name.required"),
+  emailRequired: t("contact.email.required"),
+  serviceRequired: t("contact.service.required"),
+  messageRequired: t("contact.message.required"),
+};
+
+const services = [
+  { value: "تدقيق SEO والاستراتيجية", label: "تدقيق SEO والاستراتيجية" },
+  { value: "التسويق بالمحتوى والكتابة لـ SEO", label: "التسويق بالمحتوى والكتابة لـ SEO" },
+  { value: "SEO التقني", label: "SEO التقني" },
+  { value: "بناء الروابط", label: "بناء الروابط" },
+  { value: "استفسار عام", label: "أخرى / استفسار عام" },
+];
+---
+
+<BaseLayout lang={lang} seo={seo}>
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">{t("contact.heading")}</h1>
+      <p class="text-lg text-gray-500">{t("contact.subheading")}</p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
+      <ContactForm
+        lang={lang}
+        translations={formTranslations}
+        services={services}
+        accessKey={import.meta.env.PUBLIC_WEB3FORMS_KEY ?? ""}
+        client:load
+      />
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="text-center bg-gray-50 rounded-xl p-6">
+        <div class="w-10 h-10 bg-brand-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+          <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <p class="text-sm font-medium text-gray-900 mb-1">البريد الإلكتروني</p>
+        <a href="mailto:hello@deciphi.com" class="text-sm text-brand-600 hover:underline">hello@deciphi.com</a>
+      </div>
+      <div class="text-center bg-gray-50 rounded-xl p-6">
+        <div class="w-10 h-10 bg-brand-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+          <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <p class="text-sm font-medium text-gray-900 mb-1">وقت الاستجابة</p>
+        <p class="text-sm text-gray-500">خلال 24–48 ساعة</p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

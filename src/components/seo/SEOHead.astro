@@ -1,0 +1,48 @@
+---
+import type { SeoMeta } from "../../utils/seo";
+import type { Lang } from "../../i18n";
+
+interface Props {
+  seo: SeoMeta;
+  lang: Lang;
+}
+
+const { seo, lang } = Astro.props;
+---
+
+<title>{seo.title}</title>
+<meta name="description" content={seo.description} />
+<link rel="canonical" href={seo.canonical} />
+
+{seo.noindex
+  ? <meta name="robots" content="noindex, nofollow" />
+  : <meta name="robots" content="index, follow" />
+}
+
+<!-- Open Graph -->
+<meta property="og:title" content={seo.ogTitle} />
+<meta property="og:description" content={seo.ogDescription} />
+<meta property="og:image" content={seo.ogImage} />
+<meta property="og:url" content={seo.ogUrl} />
+<meta property="og:type" content={seo.ogType} />
+<meta property="og:site_name" content="Deciphi" />
+<meta property="og:locale" content={lang === "ar" ? "ar_SA" : "en_US"} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content={seo.twitterCard} />
+<meta name="twitter:title" content={seo.twitterTitle} />
+<meta name="twitter:description" content={seo.twitterDescription} />
+<meta name="twitter:image" content={seo.twitterImage} />
+<meta name="twitter:site" content="@deciphi" />
+
+<!-- hreflang -->
+<link rel="alternate" hreflang="en" href={seo.hreflangEn} />
+<link rel="alternate" hreflang="ar" href={seo.hreflangAr} />
+<link rel="alternate" hreflang="x-default" href={seo.hreflangDefault} />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<!-- Theme -->
+<meta name="theme-color" content="#2563eb" />

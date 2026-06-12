@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PostGrid from "../../../components/blog/PostGrid.astro";
+import Pagination from "../../../components/blog/Pagination.astro";
+import TagFilter from "../../../components/blog/TagFilter.tsx";
+import { buildSeoMeta } from "../../../utils/seo";
+import { useTranslations } from "../../../i18n";
+import { getPaginatedPosts, getAllTags } from "../../../utils/blog";
+
+const lang = "en";
+const t = useTranslations(lang);
+
+const { posts, total } = await getPaginatedPosts(lang, 1);
+const tags = await getAllTags(lang);
+
+const seo = buildSeoMeta({
+  title: "Digital Marketing Blog",
+  description: "Expert insights on SEO, Arabic digital marketing, bilingual content strategy, and growing your business online. Updated weekly.",
+  lang,
+  path: "/en/blog/",
+});
+---
+
+<BaseLayout lang={lang} seo={seo}>
+  <div class="bg-gradient-to-br from-gray-900 to-brand-900 text-white py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl sm:text-5xl font-bold mb-4">{t("blog.heading")}</h1>
+      <p class="text-xl text-gray-300">{t("blog.subheading")}</p>
+    </div>
+  </div>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    {tags.length > 0 && (
+      <div class="mb-8">
+        <TagFilter tags={tags} lang={lang} client:load />
+      </div>
+    )}
+    <PostGrid lang={lang} posts={posts} />
+    <Pagination lang={lang} current={1} total={total} baseUrl="/en/blog/" />
+  </section>
+</BaseLayout>

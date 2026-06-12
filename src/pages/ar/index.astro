@@ -1,0 +1,183 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SchemaOrg from "../../components/seo/SchemaOrg.astro";
+import Section from "../../components/ui/Section.astro";
+import ServiceCard from "../../components/services/ServiceCard.astro";
+import PostCard from "../../components/blog/PostCard.astro";
+import { buildSeoMeta, buildOrganizationSchema, buildWebSiteSchema } from "../../utils/seo";
+import { useTranslations } from "../../i18n";
+import { getFeaturedServices } from "../../utils/services";
+import { getSortedPosts } from "../../utils/blog";
+
+const lang = "ar";
+const t = useTranslations(lang);
+
+const seo = buildSeoMeta({
+  title: "وكالة تسويق رقمي وتحسين محركات البحث",
+  description: "ديسيفي وكالة SEO وتسويق رقمي ثنائية اللغة تساعد الأعمال على النمو في الأسواق العربية والإنجليزية. استراتيجيات متخصصة ونتائج حقيقية.",
+  lang,
+  path: "/ar/",
+});
+
+const orgSchema = buildOrganizationSchema({ lang });
+const websiteSchema = buildWebSiteSchema({ lang });
+
+const services = await getFeaturedServices(lang);
+const recentPosts = (await getSortedPosts(lang)).slice(0, 3);
+
+const stats = [
+  { value: "+200", label: t("trust.clients") },
+  { value: "+500", label: t("trust.projects") },
+  { value: "12", label: t("trust.countries") },
+  { value: "+8", label: t("trust.years") },
+];
+---
+
+<BaseLayout lang={lang} seo={seo}>
+  <SchemaOrg schema={orgSchema} slot="head" />
+  <SchemaOrg schema={websiteSchema} slot="head" />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-brand-900 text-white py-24 sm:py-32 px-4">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-20 start-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 end-10 w-96 h-96 bg-accent-400 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative max-w-5xl mx-auto text-center">
+      <span class="inline-block text-xs font-semibold uppercase tracking-widest bg-white/10 text-white px-4 py-2 rounded-full mb-6">
+        وكالة SEO ثنائية اللغة
+      </span>
+      <h1 class="text-4xl sm:text-6xl font-bold leading-tight mb-6">
+        {t("hero.title")}
+      </h1>
+      <p class="text-xl text-brand-100 max-w-2xl mx-auto mb-10">
+        {t("hero.subtitle")}
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a
+          href="/ar/services/"
+          class="bg-white text-brand-700 font-semibold px-8 py-4 rounded-xl hover:bg-brand-50 transition-colors text-lg"
+        >
+          {t("hero.cta.primary")}
+        </a>
+        <a
+          href="/ar/blog/"
+          class="border-2 border-white/40 text-white font-semibold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors text-lg"
+        >
+          {t("hero.cta.secondary")}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust stats -->
+  <section class="bg-gray-50 py-12 px-4 border-b border-gray-100">
+    <div class="max-w-5xl mx-auto">
+      <dl class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        {stats.map(({ value, label }) => (
+          <div>
+            <dt class="text-4xl font-bold text-brand-700">{value}</dt>
+            <dd class="text-sm text-gray-500 mt-1">{label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Services -->
+  {services.length > 0 && (
+    <Section heading={t("services.heading")} subheading={t("services.subheading")} centered>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+        {services.map((s) => (
+          <ServiceCard
+            lang={lang}
+            title={s.data.title}
+            shortDescription={s.data.shortDescription}
+            icon={s.data.icon}
+            slug={s.data.sharedSlug}
+            featured={s.data.featured}
+          />
+        ))}
+      </div>
+      <div class="text-center">
+        <a href="/ar/services/" class="inline-block border-2 border-brand-600 text-brand-600 font-semibold px-8 py-3 rounded-xl hover:bg-brand-50 transition-colors">
+          {t("services.viewAll")}
+        </a>
+      </div>
+    </Section>
+  )}
+
+  <!-- Why us -->
+  <section class="bg-brand-700 text-white py-16 sm:py-24 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-6">لماذا يختار الأعمال ديسيفي؟</h2>
+          <ul class="space-y-4">
+            {[
+              "كتّاب عرب أصليون — لا محتوى مترجماً",
+              "بحث مستقل عن الكلمات المفتاحية لكل لغة ومنطقة",
+              "تقنيات hreflang كاملة وSEO ثنائي اللغة",
+              "تقارير شفافة بمؤشرات تجارية حقيقية",
+              "نتائج مثبتة في دول الخليج والمنطقة والأسواق العالمية",
+            ].map((point) => (
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/>
+                </svg>
+                <span class="text-brand-100">{point}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="/ar/contact/" class="inline-block mt-8 bg-white text-brand-700 font-semibold px-8 py-3.5 rounded-xl hover:bg-brand-50 transition-colors">
+            {t("nav.contact")}
+          </a>
+        </div>
+        <div class="bg-white/10 rounded-2xl p-8">
+          <blockquote class="text-brand-100 text-lg leading-relaxed">
+            "ضاعفت ديسيفي حركة زوارنا العضوية العربية ثلاثة أضعاف في ستة أشهر. فهمهم للغة والمشهد البحثي لا مثيل له."
+          </blockquote>
+          <footer class="mt-4 text-sm text-brand-200">
+            <strong class="text-white">أحمد الراشدي</strong> — الرئيس التنفيذي، مجموعة خليج التجارة
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent posts -->
+  {recentPosts.length > 0 && (
+    <Section heading={t("blog.heading")} subheading={t("blog.subheading")} centered>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+        {recentPosts.map((post) => (
+          <PostCard
+            lang={lang}
+            title={post.data.title}
+            description={post.data.description}
+            slug={post.data.sharedSlug}
+            pubDate={post.data.pubDate}
+            author={post.data.author}
+            tags={post.data.tags}
+            image={post.data.image}
+          />
+        ))}
+      </div>
+      <div class="text-center">
+        <a href="/ar/blog/" class="inline-block border-2 border-brand-600 text-brand-600 font-semibold px-8 py-3 rounded-xl hover:bg-brand-50 transition-colors">
+          {t("blog.viewAll")}
+        </a>
+      </div>
+    </Section>
+  )}
+
+  <!-- CTA Banner -->
+  <section class="bg-gray-50 py-16 px-4 border-t border-gray-100">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">{t("contact.heading")}</h2>
+      <p class="text-lg text-gray-500 mb-8">{t("contact.subheading")}</p>
+      <a href="/ar/contact/" class="inline-block bg-brand-600 text-white font-semibold px-10 py-4 rounded-xl hover:bg-brand-700 transition-colors text-lg">
+        {t("hero.cta.primary")}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

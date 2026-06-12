@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deciphi.com/sitemap-index.xml

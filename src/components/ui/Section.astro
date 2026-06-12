@@ -1,0 +1,28 @@
+---
+interface Props {
+  heading?: string;
+  subheading?: string;
+  centered?: boolean;
+  class?: string;
+}
+
+const { heading, subheading, centered = false, class: className } = Astro.props;
+---
+
+<section class:list={["py-16 sm:py-24 px-4 sm:px-6", className]}>
+  <div class="max-w-7xl mx-auto">
+    {(heading || subheading) && (
+      <div class:list={["mb-12", centered && "text-center"]}>
+        {heading && (
+          <h2 data-animate class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">{heading}</h2>
+        )}
+        {subheading && (
+          <p data-animate class="text-lg text-gray-500 max-w-2xl" class:list={[centered && "mx-auto"]}>
+            {subheading}
+          </p>
+        )}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+import type { Lang } from "../../i18n";
+import { useTranslations } from "../../i18n";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  icon?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="bg-gradient-to-br from-brand-700 to-brand-900 text-white py-20 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold mb-6 leading-tight">{title}</h1>
+    <p class="text-xl text-brand-100 max-w-2xl mx-auto">{description}</p>
+    <div class="mt-8 flex flex-wrap gap-4 justify-center">
+      <a
+        href={`/${lang}/contact/`}
+        class="bg-white text-brand-700 font-semibold px-8 py-3 rounded-lg hover:bg-brand-50 transition-colors"
+      >
+        {t("services.cta")}
+      </a>
+      <a
+        href={`/${lang}/services/`}
+        class="border border-white/30 text-white font-semibold px-8 py-3 rounded-lg hover:bg-white/10 transition-colors"
+      >
+        {t("services.viewAll")}
+      </a>
+    </div>
+  </div>
+</div>

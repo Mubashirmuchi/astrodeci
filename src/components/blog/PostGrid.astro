@@ -1,0 +1,44 @@
+---
+import PostCard from "./PostCard.astro";
+import type { Lang } from "../../i18n";
+import { useTranslations } from "../../i18n";
+
+interface Post {
+  data: {
+    title: string;
+    description: string;
+    slug: string;
+    pubDate: Date;
+    author: string;
+    tags: string[];
+    image: { src: string; alt: string };
+  };
+}
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+}
+
+const { lang, posts } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{posts.length === 0 ? (
+  <p class="text-center text-gray-500 py-16">{t("blog.noResults")}</p>
+) : (
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {posts.map((post) => (
+      <PostCard
+        lang={lang}
+        title={post.data.title}
+        description={post.data.description}
+        slug={post.data.sharedSlug}
+        pubDate={post.data.pubDate}
+        author={post.data.author}
+        tags={post.data.tags}
+        image={post.data.image}
+      />
+    ))}
+  </div>
+)}

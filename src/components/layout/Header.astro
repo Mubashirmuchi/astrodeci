@@ -1,0 +1,121 @@
+---
+import { useTranslations, getLocalePath, getAlternateLang } from "../../i18n";
+import type { Lang } from "../../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const alternateLang = getAlternateLang(lang);
+const currentPath = Astro.url.pathname;
+const alternatePath = getLocalePath(alternateLang, currentPath);
+
+const navLinks = [
+  { key: "nav.home", href: `/${lang}/` },
+  { key: "nav.services", href: `/${lang}/services/` },
+  { key: "nav.blog", href: `/${lang}/blog/` },
+  { key: "nav.contact", href: `/${lang}/contact/` },
+] as const;
+---
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href={`/${lang}/`} class="flex items-center gap-2 font-bold text-xl text-brand-700">
+        <svg class="w-7 h-7 text-brand-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        Deciphi
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+        {navLinks.map(({ key, href }) => (
+          <a
+            href={href}
+            class:list={[
+              "text-sm font-medium transition-colors hover:text-brand-600",
+              currentPath === href || currentPath.startsWith(href) && href !== `/${lang}/`
+                ? "text-brand-600"
+                : "text-gray-600",
+            ]}
+          >
+            {t(key)}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Language switcher -->
+        <a
+          href={alternatePath}
+          class="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-brand-600 border border-gray-200 rounded-lg px-3 py-1.5 transition-colors hover:border-brand-300"
+          aria-label={`Switch to ${alternateLang === "ar" ? "Arabic" : "English"}`}
+        >
+          {alternateLang === "ar" ? "عربي" : "English"}
+        </a>
+
+        <!-- CTA -->
+        <a
+          href={`/${lang}/contact/`}
+          class="hidden sm:inline-flex bg-brand-600 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors"
+        >
+          {t("nav.contact")}
+        </a>
+
+        <!-- Mobile menu button -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label={t("aria.openMenu")}
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white">
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1" aria-label="Mobile navigation">
+      {navLinks.map(({ key, href }) => (
+        <a
+          href={href}
+          class="text-sm font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50 px-3 py-2.5 rounded-lg transition-colors"
+        >
+          {t(key)}
+        </a>
+      ))}
+      <a
+        href={alternatePath}
+        class="text-sm font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50 px-3 py-2.5 rounded-lg transition-colors border-t border-gray-100 mt-2 pt-4"
+      >
+        {alternateLang === "ar" ? "عربي" : "English"}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const menuIcon = document.getElementById("menu-icon");
+  const closeIcon = document.getElementById("close-icon");
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    menuIcon?.classList.toggle("hidden", isOpen);
+    closeIcon?.classList.toggle("hidden", !isOpen);
+  });
+</script>

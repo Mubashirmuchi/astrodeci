@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ServiceCard from "../../../components/services/ServiceCard.astro";
+import { buildSeoMeta } from "../../../utils/seo";
+import { useTranslations } from "../../../i18n";
+import { getServices } from "../../../utils/services";
+
+const lang = "en";
+const t = useTranslations(lang);
+
+const seo = buildSeoMeta({
+  title: "SEO & Digital Marketing Services",
+  description: "Explore Deciphi's full range of bilingual SEO and digital marketing services for Arabic and English markets. Audits, content, strategy, and more.",
+  lang,
+  path: "/en/services/",
+});
+
+const services = await getServices(lang);
+---
+
+<BaseLayout lang={lang} seo={seo}>
+  <div class="bg-gradient-to-br from-gray-900 to-brand-900 text-white py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl sm:text-5xl font-bold mb-4">{t("services.heading")}</h1>
+      <p class="text-xl text-gray-300">{t("services.subheading")}</p>
+    </div>
+  </div>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((s) => (
+        <ServiceCard
+          lang={lang}
+          title={s.data.title}
+          shortDescription={s.data.shortDescription}
+          icon={s.data.icon}
+          slug={s.data.sharedSlug}
+          featured={s.data.featured}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

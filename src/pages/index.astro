@@ -1,0 +1,20 @@
+---
+// Detect preferred language and redirect
+const acceptLanguage = Astro.request.headers.get("accept-language") ?? "";
+const prefersArabic = acceptLanguage.toLowerCase().includes("ar");
+const target = prefersArabic ? "/ar/" : "/en/";
+---
+
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={`https://deciphi.com/en/`} />
+  </head>
+  <body>
+    <script>
+      const lang = navigator.language?.startsWith("ar") ? "ar" : "en";
+      window.location.replace(`/${lang}/`);
+    </script>
+  </body>
+</html>

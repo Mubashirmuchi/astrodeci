@@ -1,0 +1,77 @@
+---
+import SEOHead from "../components/seo/SEOHead.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import type { SeoMeta } from "../utils/seo";
+import type { Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  seo: SeoMeta;
+}
+
+const { lang, seo } = Astro.props;
+const dir = lang === "ar" ? "rtl" : "ltr";
+const fontClass = lang === "ar" ? "font-arabic" : "font-latin";
+---
+
+<!doctype html>
+<html lang={lang} dir={dir} class={fontClass}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <SEOHead seo={seo} lang={lang} />
+    <slot name="head" />
+    <style>
+      /* Base state: hidden */
+      [data-animate] {
+        opacity: 0;
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+      [data-animate]:not([data-animate="left"]):not([data-animate="right"]):not([data-animate="fade"]) {
+        transform: translateY(28px);
+      }
+      [data-animate="left"]  { transform: translateX(-32px); }
+      [data-animate="right"] { transform: translateX(32px);  }
+      [data-animate="fade"]  { transform: none; }
+      [data-animate="scale"] { transform: scale(0.94); }
+
+      /* Revealed state */
+      [data-animate].in-view {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Respect reduced-motion */
+      @media (prefers-reduced-motion: reduce) {
+        [data-animate] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-gray-900 antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-50 focus:bg-brand-600 focus:text-white focus:px-4 focus:py-2 focus:rounded"
+    >
+      {lang === "ar" ? "تخطى إلى المحتوى الرئيسي" : "Skip to main content"}
+    </a>
+    <Header lang={lang} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import "../scripts/scroll-animate.ts";
+    </script>
+  </body>
+</html>
